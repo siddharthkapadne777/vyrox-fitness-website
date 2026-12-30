@@ -1,6 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Oswald:wght@200..700&display=swap');
 
-:root{
+:root {
     /* Colors  */
     --DeepBlack: #080909;
     --DarkCharcoal: #171A18;
@@ -14,7 +14,8 @@
     --FontOswald: "Oswald", sans-serif
 }
 
-html, body{
+html,
+body {
     margin: 0;
     padding: 0;
     background-color: var(--DeepBlack);
@@ -24,19 +25,36 @@ html, body{
     font-size: 16px;
 }
 
-.announcement-bar{
+body {
+    position: relative;
+    isolation: isolate;
+}
+
+body::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 100vh;
+    background: url('Images/gym/hero-background.jpg') top center / cover no-repeat;
+    z-index: -1;
+    pointer-events: none;
+}
+
+
+.announcement-bar {
     width: 100%;
     overflow: hidden;
     padding: 10px 0;
+    background-color: var(--DeepBlack);
 }
 
-.announcement-track{
+.announcement-track {
     display: flex;
     width: max-content;
     animation: scroll-text 15s linear infinite;
 }
 
-.announcement-group{
+.announcement-group {
     display: flex;
     flex: none;
     align-items: center;
@@ -46,13 +64,13 @@ html, body{
     white-space: nowrap;
 }
 
-.announcement-group span{
+.announcement-group span {
     text-transform: uppercase;
     font-family: var(--FontBebasNeue);
     font-size: 1.5rem;
 }
 
-.announcement-group div{
+.announcement-group div {
     color: var(--NeonLime);
 }
 
@@ -62,19 +80,23 @@ html, body{
     }
 }
 
-nav{
+nav {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 20px 40px;
-    background-color: var(--DarkCharcoal);
+    padding: 20px 8vw;
+    background-color: color-mix(in srgb, var(--DarkCharcoal) 50%, transparent);
+    /* important */
+    position: sticky;
+    top: 0;
+    z-index: 1000;
 }
 
-.logo img{
+.logo img {
     height: 50px;
 }
 
-nav ul{
+nav ul {
     display: flex;
     list-style: none;
     text-transform: uppercase;
@@ -83,7 +105,7 @@ nav ul{
     padding: 0;
 }
 
-nav ul li a{
+nav ul li a {
     text-decoration: none;
     color: var(--PureWhite);
     font-family: var(--FontOswald);
@@ -91,11 +113,11 @@ nav ul li a{
     transition: color 0.3s ease;
 }
 
-nav ul li a:hover{
+nav ul li a:hover {
     color: var(--NeonLime);
 }
 
-nav .cta-button{
+.cta-button {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -111,22 +133,94 @@ nav .cta-button{
     transition: all 0.3s ease;
 }
 
-nav .cta-button span{
+.cta-button span {
     margin-left: 5px;
     font-size: 1rem;
     transition: transform 0s ease;
 }
 
-nav .cta-button:hover{
+.cta-button:hover {
     background-color: var(--PureWhite);
 }
 
-nav .cta-button:hover span{
+.cta-button:hover span {
     animation: arrow-animation 0.3s infinite alternate;
 }
 
 @keyframes arrow-animation {
     to {
         transform: translate(2px, -2px);
+    }
+}
+
+
+
+/* Hero Section Styles */
+
+#home {
+    box-sizing: border-box;
+    min-height: calc(100vh - 145px);
+    padding: 8vw;
+}
+
+.cta-button-2 {
+    background-color: transparent;
+    color: var(--PureWhite);
+    border: 2px solid var(--NeonLime);
+    border-radius: 15px;
+    cursor: pointer;
+    padding: 10px 20px;
+    font-family: var(--FontOswald);
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.cta-button-2:hover {
+    background-color: var(--DarkCharcoal);
+    box-shadow: 0 0 10px var(--NeonLime);
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.hero-content h2 {
+    font-family: var(--FontBebasNeue);
+    font-size: 4rem;
+    margin: 0;
+}
+
+.hero-content .span {
+    color: var(--NeonLime);
+    display: block;
+    font-size: 4rem;
+}
+
+.hero-content p {
+    font-size: 1.2rem;
+    margin-top: 10px;
+    max-width: 600px;
+}
+
+.small-hero-quote {
+    font-family: var(--FontOswald);
+    font-size: 1rem;
+    font-weight: 400;
+    margin: 0;
+    display: flex;
+    align-items: center;
+}
+
+.small-hero-quote .dumbbell-icon {
+    margin-right: 10px;
+    color: var(--NeonLime);
+    animation: dumbell-animation 1s ease infinite alternate;
+}
+
+@keyframes dumbell-animation {
+    to {
+        text-shadow: 0 0 10px var(--NeonLime);
     }
 }
